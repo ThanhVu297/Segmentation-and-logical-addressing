@@ -1,5 +1,4 @@
 """Benchmark dịch địa chỉ segmentation và đối chiếu kết quả với oracle."""
-"""Benchmark chỉ dùng perm và access viết hoa."""
 from __future__ import annotations
 
 import argparse
