@@ -120,7 +120,7 @@ class TestRunBenchmark(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "benchmark.csv"
             write_csv(rows, out)
-            with open(out, encoding="utf-8") as f:
+            with open(out, encoding="utf-8-sig") as f:
                 data = list(csv.DictReader(f))
         self.assertEqual([int(r["n"]) for r in data], [100, 200])
         self.assertTrue({"n", "median_s", "per_addr_us", "mismatches"} <= set(data[0]))
