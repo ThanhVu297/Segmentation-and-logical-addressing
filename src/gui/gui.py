@@ -475,7 +475,7 @@ class MainWindow(tk.Tk):
         if not selected:
             return
 
-        with open(selected, "w", encoding="utf-8", newline="") as f:
+        with open(selected, "w", encoding="utf-8-sig", newline="") as f:
             writer = csv.writer(f)
             writer.writerow(["STT", "SEG_ID", "OFFSET", "ACCESS", "PHYSICAL", "STATUS", "REASON"])
             for idx, res in enumerate(self.results, start=1):
