@@ -164,7 +164,7 @@ def run_benchmark(table, translate_fn, sizes=DEFAULT_SIZES, repeats=3, seed=42,
 
 def write_csv(rows, path):
     fields = list(BenchRow.__dataclass_fields__)
-    with open(path, "w", newline="", encoding="utf-8") as file:
+    with open(path, "w", newline="", encoding="utf-8-sig") as file:
         writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
         for row in rows:
