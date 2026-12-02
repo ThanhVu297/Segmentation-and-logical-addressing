@@ -1,5 +1,3 @@
-"""Controller nghiệp vụ cho ứng dụng segmentation, không phụ thuộc GUI."""
-
 from pathlib import Path
 
 import pandas as pd
@@ -96,7 +94,7 @@ class SegmentationController:
         results: list[TranslationResult],
         output_path: str | Path | None = None,
     ) -> tuple[Path, Path]:
-        """Xuất trace tổng hợp và trace từng bước, trả về đường dẫn hai file."""
+        """Xuất trace tổng hợp và trace từng bước."""
         trace_path = Path(write_trace_csv(results, output_path))
         steps_path = trace_path.with_name(f"{trace_path.stem}_steps.csv")
         write_steps_csv(results, steps_path)
