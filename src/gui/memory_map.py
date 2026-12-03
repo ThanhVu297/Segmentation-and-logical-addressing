@@ -1,4 +1,4 @@
-"""memory_map.py - Ve ban do bo nho vat ly bang Tkinter Canvas (khong dau)."""
+"""memory_map.py - Ve ban do bo nho vat ly bang Tkinter Canvas."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -60,7 +60,7 @@ def compute_layout(table, mem_size, top=TOP_MARGIN, height=300, min_block_px=18)
 
 def draw_memory_map(canvas, table, mem_size, highlight_addr=None,
                     fault_msg=None, issues=()):
-    # Tk Canvas có update_idletasks(); FakeCanvas hoặc canvas tối giản có thể không có.
+                        
     update_idletasks = getattr(canvas, "update_idletasks", None)
     if callable(update_idletasks):
         update_idletasks()
