@@ -20,7 +20,6 @@ from gui.memory_map import draw_memory_map  # noqa: E402
 
 
 class SegmentationApp:
-    """Giao diện Tkinter hiện đại bằng tiếng Việt có dấu."""
 
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
