@@ -79,25 +79,12 @@ def read_and_validate_segments(filepath: str) -> pd.DataFrame:
         raw_base = fields[idx["base"]]
         raw_limit = fields[idx["limit"]]
         raw_perm = fields[idx["perm"]].strip()
+        
         seg_id = _parse_int(raw_seg_id)
         base = _parse_int(raw_base)
         limit = _parse_int(raw_limit)
-        # Chuẩn hóa permission đầu vào trước khi kiểm tra và lưu.
-        perm = raw_perm.upper()
-        seg_id = _parse_int(fields[idx["seg_id"]])
-        base = _parse_int(fields[idx["base"]])
-        limit = _parse_int(fields[idx["limit"]])
-        perm = fields[idx["perm"]].strip()
-
-        if base is not None and limit is not None:
-            if base >= 0 and limit > 0:
-                end = base + limit
-                if end > 5000:
-                    errors.append(
-                        f"Dòng {line_no}: segment vượt kích thước bộ nhớ "
-                        f"(base={base}, limit={limit}, cần địa chỉ kết thúc <= 4999)."
-                    )
-
+        perm = raw_perm.upper() #Chuẩn hóa permission đầu vào
+       
         row_ok = True
 
         if seg_id is None:
