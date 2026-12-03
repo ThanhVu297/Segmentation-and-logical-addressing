@@ -1,4 +1,10 @@
 # Báo cáo tiến độ Tuần 7
+TV1:
+- Viết báo cáo dựa trên link github
+- Quay video demo
+- Sửa lại các trường hợp bên file input
+- Sửa lại readme và thêm file DATA_spec
+- Kiểm tra code và sửa lại các file test và chạy thử
 
 TV2:
 - Rà soát lại các file đã thực hiện trong phần công việc được phân công.
