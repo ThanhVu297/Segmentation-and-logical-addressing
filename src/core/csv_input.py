@@ -167,8 +167,6 @@ def read_and_validate_addresses(filepath: str) -> pd.DataFrame:
         raw_seg = fields[idx["seg_id"]]
         raw_offset = fields[idx["offset"]]
         access = fields[idx["access"]].strip().upper()
-        raw_off = fields[idx["offset"]]
-        access = fields[idx["access"]].strip()
 
         seg_id = _parse_int(raw_seg)
         offset = _parse_int(raw_offset)
@@ -184,7 +182,6 @@ def read_and_validate_addresses(filepath: str) -> pd.DataFrame:
             )
         if access not in VALID_ACCESS:
             problems.append(f"access '{access}' không hợp lệ (chỉ nhận R, W, X)")
-            problems.append(f"access '{access}' không hợp lệ (chỉ nhận R, W, X viết hoa)")
 
         if problems:
             record["status"] = STATUS_INVALID_INPUT
