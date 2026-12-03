@@ -118,7 +118,6 @@ def read_and_validate_segments(filepath: str) -> pd.DataFrame:
                 f"Dòng {line_no}: perm '{raw_perm}' sai định dạng "
                 "(chỉ nhận R, W, X hoặc -, ví dụ 'RW-', 'R-X', '---')."
             )
-            errors.append(f"Dòng {line_no}: perm '{perm}' sai định dạng (chỉ nhận R, W, X viết hoa, ví dụ 'RW-', 'R-X', '---').")
             row_ok = False
 
         if base is not None and limit is not None and base >= 0 and limit > 0:
@@ -142,14 +141,6 @@ def read_and_validate_segments(filepath: str) -> pd.DataFrame:
         if row_ok:
             records.append({"seg_id": seg_id, "base": base, "limit": limit, "perm": perm})
             parsed_segments.append({"seg_id": seg_id, "base": base, "limit": limit, "line": line_no})
-            record = {"seg_id": seg_id, "base": base, "limit": limit, "perm": perm}
-            records.append(record)
-            parsed_segments.append({
-                "seg_id": seg_id,
-                "base": base,
-                "limit": limit,
-                "line": line_no,
-            })
 
     if errors:
         raise ValidationError(f"File '{filepath}' có {len(errors)} lỗi:\n  - " + "\n  - ".join(errors))
