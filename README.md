@@ -67,3 +67,5 @@ python -m unittest discover -s src/tests -t src -v
 
 ...
 
+## Demo
+- Video báo cáo/demo đầy đủ (Final Project): https://youtu.be/QPFqAiv42ME
