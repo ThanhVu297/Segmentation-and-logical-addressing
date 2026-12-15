@@ -65,7 +65,15 @@ python -m unittest discover -s src/tests -t src -v
 
 2.Chạy riêng từng nhóm kiểm thử (tùy chọn):
 
-...
+```bash
+python -m unittest discover -s src/tests -p "test_translator.py" -t src -v
+```
+Thay test_translator.py bằng tên file test cần chạy, ví dụ:
 
+```bash
+python -m unittest discover -s src/tests -p "test_validator.py" -t src -v
+python -m unittest discover -s src/tests -p "test_memory_map.py" -t src -v
+python -m unittest discover -s src/tests -p "test_csv_output.py" -t src -v
+```
 ## Demo
 - Video báo cáo/demo đầy đủ (Final Project): https://youtu.be/QPFqAiv42ME
